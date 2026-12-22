@@ -1,61 +1,49 @@
-<div align="center">
+# 🛰️ GHOST-WATCH // HOST TELEMETRY & DEFENSE LAB
 
-# 🛰️ GHOST-WATCH C2 TERMINAL
-### *Apex Tier Real-Time Command & Control Operations Station*
+**HOST TELEMETRY · SIMULATED SATCOM · AI-ASSISTED LOG TRIAGE · PQC CONCEPTS**
 
-[![CI Build](https://img.shields.io/badge/build-passing-brightgreen.svg?style=for-the-badge&logo=githubactions)](https://github.com/)
-[![Real-Time Telemetry](https://img.shields.io/badge/live_telemetry-SSE_1000ms-00ff41.svg?style=for-the-badge)](https://github.com/)
-[![React 19](https://img.shields.io/badge/react-19.0.0-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
-[![Recharts](https://img.shields.io/badge/recharts-3.10.1-22b5bf.svg?style=for-the-badge)](https://recharts.org/)
-[![Vite](https://img.shields.io/badge/vite-8.3.1-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/tailwindcss-4.1.14-38bdf8.svg?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/typescript-5.8.2-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
-[![PQC Standard](https://img.shields.io/badge/PQC-Kyber--1024%20%7C%20Dilithium--3-emerald.svg?style=for-the-badge)](https://csrc.nist.gov/projects/post-quantum-cryptography)
-[![AI Sub-System](https://img.shields.io/badge/AI_Engine-Gemini_3.8_Flash-8b5cf6.svg?style=for-the-badge&logo=google)](https://ai.google.dev/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=for-the-badge)](./LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](./CONTRIBUTING.md)
+[![CI](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
+[![Node.js 20.19+ / 22.12+](https://img.shields.io/badge/Node.js-20.19%2B%20%2F%2022.12%2B-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Simulation boundary](https://img.shields.io/badge/SatCom%20%2F%20PQC-simulated-lightgrey.svg?style=for-the-badge)](#important-implementation-boundaries)
 
-<p align="center">
-  <b>Ghost-Watch C2 Terminal</b> is an elite, tactical Command & Control operations workstation featuring real-time kernel telemetry, sub-second Server-Sent Events (SSE) streaming, Recharts data visualization, Post-Quantum Cryptographic (PQC) hardening (NIST FIPS 203/204), and autonomous cognitive threat intelligence powered by Google Gemini 3.8 Flash.
-</p>
+*A Node/React lab console with server-side host metrics, simulated satellite and threat feeds, and optional Gemini-assisted log summaries.*
 
-</div>
+**Deployment boundary:** the frontend is static, but host telemetry and Gemini analysis require the separate Node/Express backend. GitHub Pages cannot host that backend. This is not an operational command-and-control platform, a certified PQC implementation, or a live satellite-control system.
 
 ---
 
 ## ⚡ Core Operational Capabilities
 
-- 📊 **Real-Time System Health Widget (Recharts 3.x):** 
-  - Live kernel CPU, RAM, and Disk storage graphs streaming at 1000ms intervals via Server-Sent Events (SSE).
+- 📊 **Host System Health Widget (Recharts 3.x):**
+  - When the Node backend runs, CPU, memory, uptime, and filesystem values are sampled from Node OS APIs and streamed over Server-Sent Events (SSE).
   - Multi-core thread breakdown with per-core usage percentages and frequency clock rates.
   - Granular memory allocation (Used/Total GB, Node.js Process RSS, and V8 Heap metrics).
   - Storage partition telemetry (`/` mount point utilization, total capacity, and available buffer).
   - Interactive controls: Pause/Resume telemetry, historical buffer scrub, and raw JSON export.
 
-- 🛡️ **Post-Quantum Cryptographic Engine (PQC):**
-  - NIST FIPS 203 (ML-KEM / Kyber-1024) key encapsulation mechanisms.
-  - NIST FIPS 204 (ML-DSA / Dilithium-3) quantum-resistant digital signatures.
-  - SPHINCS+ (SLH-DSA) stateless hash-based backup verification.
-  - Constant-time side-channel defense and verified entropy shielding.
+- 🛡️ **PQC Concept Panel (display-only):**
+  - Presents Kyber/ML-KEM, Dilithium/ML-DSA, and SLH-DSA labels as research concepts.
+  - The current `Cryptography.tsx` component uses static UI data; it does not implement these algorithms, provide constant-time protection, or establish FIPS validation.
 
-- 🛰️ **Tactical Satellite & Orbital Recon (SatCom):**
-  - LEO satellite constellation tracking with Doppler frequency compensation.
-  - Multi-satellite telemetry feeds with azimuth/elevation antenna coordinates.
+- 🛰️ **SatCom Visualization (simulated):**
+  - Satellite positions, Doppler-like shifts, SNR, and BER values are generated in the browser with `Math.random()`; they are not live satellite feeds or antenna measurements.
 
-- 🎯 **Geo-Trace & Perimeter Defense:**
-  - Dynamic geofence breach detection with automated acoustic tripping.
-  - Sub-space crystal resonant tuning with variable delay and feedback gain.
+- 🎯 **Threat/Perimeter Demonstrations:**
+  - Geofence and perimeter concepts are UI demonstrations; they do not control real sensors, networks, or field equipment.
 
-- 🧠 **Autonomous Cognitive Threat Intelligence:**
-  - Primary analysis via Google Gemini `gemini-3.8-flash` with graceful failover to `gemini-3.1-flash-lite`.
-  - Offline autonomous heuristic engine providing clinical operational threat categorization under zero-network conditions.
+- 🧠 **AI-Assisted Log Summaries:**
+  - Server-side Google Gemini `gemini-3.8-flash` with fallback to `gemini-3.1-flash-lite` when a valid server-side API key and provider access are available.
+  - Without a key, a local rule-based heuristic formatter summarizes supplied logs; it is not an autonomous threat-detection agent.
 
 ---
 
 ## 📡 Live Telemetry Architecture
 
-Ghost-Watch provides genuine real-time system metrics directly from the host operating system:
+When the Node/Express backend is running on a host, the telemetry API reads CPU counters, memory totals, uptime, platform details, and filesystem statistics from Node OS APIs. This is host-level sampling, not an eBPF sensor or kernel security monitor. The implementation uses synthetic fallback values when CPU deltas are zero/unavailable and fixed disk values when filesystem statistics cannot be read; those fallback values must be treated as simulated.
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -144,7 +132,7 @@ Ghost-Watch provides genuine real-time system metrics directly from the host ope
 
 ### 3. `GET /api/system/history`
 - **Protocol:** HTTP GET (`application/json`)
-- Returns the ring buffer containing the last 30-40 snapshots for immediate graph population on page load.
+- Returns a bounded in-memory ring buffer of recent snapshots for graph population on page load; it is not durable evidence storage.
 
 ### 4. `POST /api/gemini/process-logs`
 - **Protocol:** HTTP POST (`application/json`)
@@ -170,11 +158,11 @@ Create your `.env` file from `.env.example`:
 ```bash
 cp .env.example .env
 ```
-*(Optional)* Add your Google Gemini API key if upstream AI intelligence features are desired:
+*(Optional)* Add your Google Gemini API key to the server environment if provider-backed log summarization is desired:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
-*Note: If no API key is provided, the embedded Autonomous Tactical Heuristic Engine will run locally.*
+*Note: If no API key is provided, a local rule-based log-summary fallback runs. This is not an autonomous detection engine and does not validate threat claims.*
 
 ### 3. Launch Development Server
 ```bash
@@ -182,7 +170,7 @@ npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 4. Build for Production
+### 4. Build the local application
 ```bash
 npm run build
 npm start
@@ -208,9 +196,9 @@ ghost-watch-c2/
 │   ├── components/
 │   │   ├── SystemHealthWidget.tsx # Live CPU, RAM, Disk Recharts widget
 │   │   ├── Overview.tsx           # Mission overview & telemetry configurator
-│   │   ├── Cryptography.tsx       # Post-quantum algorithms (Kyber, Dilithium)
+│   │   ├── Cryptography.tsx       # Display-only PQC concept panel
 │   │   ├── Defense.tsx            # Honeypot, canary, and tarpitting controls
-│   │   ├── SatCom.tsx             # Satellite orbit & Doppler frequency tracking
+│   │   ├── SatCom.tsx             # Simulated satellite/Doppler visualization
 │   │   ├── Geolocation.tsx        # Geo-fence target tracking & breach logic
 │   │   ├── Intelligence.tsx       # AI threat correlation & operations briefs
 │   │   ├── Sandbox.tsx            # Isolated memory payload execution
@@ -238,9 +226,9 @@ ghost-watch-c2/
 
 ## 🛡️ Security & Compliance
 
-- **Post-Quantum Standard Compliance:** Adheres to the latest NIST standards for post-quantum key agreement (FIPS 203) and digital signatures (FIPS 204).
+- **PQC standards references:** FIPS 203/204/205 are referenced as design targets only. This repository does not currently implement or validate ML-KEM, ML-DSA, SLH-DSA, constant-time cryptography, or FIPS compliance.
 - **Zero Pill / Anti-Slop UI Standard:** Crafted with strict architectural principles, authentic monospace telemetry, military contrast ratios, and responsive viewport resilience.
-- **Air-Gapped Autonomous Capability:** Fully operational even when upstream cloud APIs are offline or disconnected.
+- **Local heuristic fallback:** the log-summary endpoint can produce a rule-based summary without Gemini credentials; this does not establish a complete air-gapped security capability.
 
 ---
 

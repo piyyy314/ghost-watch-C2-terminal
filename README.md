@@ -160,8 +160,8 @@ Ghost-Watch provides genuine real-time system metrics directly from the host ope
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/your-org/ghost-watch-c2.git
-cd ghost-watch-c2
+git clone https://github.com/piyyy314/ghost-watch-C2-terminal.git
+cd ghost-watch-C2-terminal
 npm install
 ```
 

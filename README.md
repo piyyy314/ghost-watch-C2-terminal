@@ -5,13 +5,10 @@
 [![CI](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
 [![Node.js 20.19+ / 22.12+](https://img.shields.io/badge/Node.js-20.19%2B%20%2F%2022.12%2B-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
-[![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
-[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Simulation scope](https://img.shields.io/badge/SatCom%20%2F%20PQC-simulation%20only-lightgrey.svg?style=for-the-badge)](#important-implementation-boundaries)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
 [![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Simulation boundary](https://img.shields.io/badge/SatCom%20%2F%20PQC-simulated-lightgrey.svg?style=for-the-badge)](#important-implementation-boundaries)
+[![Simulation scope](https://img.shields.io/badge/SatCom%20%2F%20PQC-simulation%20only-lightgrey.svg?style=for-the-badge)](#important-implementation-boundaries)
 
 *A Node/React lab console with server-side host metrics, simulated satellite and threat feeds, and optional Gemini-assisted log summaries.*
 
@@ -153,7 +150,7 @@ When the Node/Express backend is running on a host, the telemetry API reads CPU 
 ```bash
 git clone https://github.com/piyyy314/ghost-watch-C2-terminal.git
 cd ghost-watch-C2-terminal
-npm install
+npm ci
 ```
 
 ### 2. Environment Configuration
@@ -198,15 +195,15 @@ ghost-watch-c2/
 ├── src/
 │   ├── components/
 │   │   ├── SystemHealthWidget.tsx # Live CPU, RAM, Disk Recharts widget
-│   │   ├── Overview.tsx           # Mission overview & telemetry configurator
+│   │   ├── Overview.tsx           # Host telemetry configuration UI
 │   │   ├── Cryptography.tsx       # Display-only PQC concept panel
-│   │   ├── Defense.tsx            # Honeypot, canary, and tarpitting controls
+│   │   ├── Defense.tsx            # Honeypot/canary/tarpit workflow UI
 │   │   ├── SatCom.tsx             # Simulated satellite/Doppler visualization
-│   │   ├── Geolocation.tsx        # Geo-fence target tracking & breach logic
+│   │   ├── Geolocation.tsx        # Simulated geo-fence and breach display
 │   │   ├── Intelligence.tsx       # Simulated threat feed and log-summary UI
-│   │   ├── Sandbox.tsx            # Isolated memory payload execution
-│   │   ├── SecureComm.tsx         # PQC encrypted peer terminal
-│   │   ├── Tactical.tsx           # Tactical surveillance feeds
+│   │   ├── Sandbox.tsx            # Sandbox workflow visualization (not isolation)
+│   │   ├── SecureComm.tsx         # Secure-communication concept panel (not PQC encryption)
+│   │   ├── Tactical.tsx           # Simulated surveillance-feed visualization
 │   │   └── Logs.tsx               # Immutable C2 audit log stream
 │   ├── App.tsx                    # Shell layout, navigation, and sidebar telemetry
 │   ├── types.ts                   # TypeScript interfaces & system contracts
@@ -230,7 +227,7 @@ ghost-watch-c2/
 ## 🛡️ Security & Compliance
 
 - **PQC standards references:** FIPS 203/204/205 are referenced as design targets only. This repository does not currently implement or validate ML-KEM, ML-DSA, SLH-DSA, constant-time cryptography, or FIPS compliance.
-- **Zero Pill / Anti-Slop UI Standard:** Crafted with strict architectural principles, authentic monospace telemetry, military contrast ratios, and responsive viewport resilience.
+- **UI scope:** operator-style panels are visualizations and workflow concepts, not proof of field deployment or operational control.
 - **Local heuristic fallback:** the log-summary endpoint can produce a rule-based summary without Gemini credentials; this does not establish a complete air-gapped security capability.
 
 ---

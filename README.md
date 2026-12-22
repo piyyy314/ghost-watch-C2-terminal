@@ -1,54 +1,49 @@
-<div align="center">
+# 🛰️ GHOST-WATCH // HOST TELEMETRY & DEFENSE LAB
 
-# 🛰️ GHOST-WATCH // SIGNAL OPERATIONS FABRIC
-
-**HOST TELEMETRY · DEFENSIVE ANALYTICS · AI-ASSISTED TRIAGE**
+**HOST TELEMETRY · SIMULATED SATCOM · AI-ASSISTED LOG TRIAGE · PQC CONCEPTS**
 
 [![CI](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
-[![Node.js 20 / 22](https://img.shields.io/badge/Node.js-20%20%7C%2022-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
+[![Node.js 20.19+ / 22.12+](https://img.shields.io/badge/Node.js-20.19%2B%20%2F%2022.12%2B-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Simulation scope](https://img.shields.io/badge/SatCom%20%2F%20PQC-simulation%20only-lightgrey.svg?style=for-the-badge)](#important-implementation-boundaries)
 
-*A modular operator console for host telemetry, security-oriented event analysis, and AI-assisted log triage.*
+*A Node/React lab console with server-side host metrics, simulated satellite and threat feeds, and optional Gemini-assisted log summaries.*
 
-**Engineering status:** active development. Telemetry is deployment-scoped; simulated or demonstration subsystems must not be interpreted as production controls.
-
-</div>
+**Deployment boundary:** the frontend is static, but host telemetry and Gemini analysis require the separate Node/Express backend. GitHub Pages cannot host that backend. This is not an operational command-and-control platform, a certified PQC implementation, or a live satellite-control system.
 
 ---
 
 ## ⚡ Core Operational Capabilities
 
-- 📊 **Real-Time System Health Widget (Recharts 3.x):** 
-  - Live kernel CPU, RAM, and Disk storage graphs streaming at 1000ms intervals via Server-Sent Events (SSE).
+- 📊 **Host System Health Widget (Recharts 3.x):**
+  - When the Node backend runs, CPU, memory, uptime, and filesystem values are sampled from Node OS APIs and streamed over Server-Sent Events (SSE).
   - Multi-core thread breakdown with per-core usage percentages and frequency clock rates.
   - Granular memory allocation (Used/Total GB, Node.js Process RSS, and V8 Heap metrics).
   - Storage partition telemetry (`/` mount point utilization, total capacity, and available buffer).
   - Interactive controls: Pause/Resume telemetry, historical buffer scrub, and raw JSON export.
 
-- 🛡️ **Post-Quantum Cryptographic Engine (PQC):**
-  - NIST FIPS 203 (ML-KEM / Kyber-1024) key encapsulation mechanisms.
-  - NIST FIPS 204 (ML-DSA / Dilithium-3) quantum-resistant digital signatures.
-  - SPHINCS+ (SLH-DSA) stateless hash-based backup verification.
-  - Constant-time side-channel defense and verified entropy shielding.
+- 🛡️ **PQC Concept Panel (display-only):**
+  - Presents Kyber/ML-KEM, Dilithium/ML-DSA, and SLH-DSA labels as research concepts.
+  - The current `Cryptography.tsx` component uses static UI data; it does not implement these algorithms, provide constant-time protection, or establish FIPS validation.
 
-- 🛰️ **Tactical Satellite & Orbital Recon (SatCom):**
-  - LEO satellite constellation tracking with Doppler frequency compensation.
-  - Multi-satellite telemetry feeds with azimuth/elevation antenna coordinates.
+- 🛰️ **SatCom Visualization (simulated):**
+  - Satellite positions, Doppler-like shifts, SNR, and BER values are generated in the browser with `Math.random()`; they are not live satellite feeds or antenna measurements.
 
-- 🎯 **Geo-Trace & Perimeter Defense:**
-  - Dynamic geofence breach detection with automated acoustic tripping.
-  - Sub-space crystal resonant tuning with variable delay and feedback gain.
+- 🎯 **Threat/Perimeter Demonstrations:**
+  - Geofence and perimeter concepts are UI demonstrations; they do not control real sensors, networks, or field equipment.
 
-- 🧠 **Autonomous Cognitive Threat Intelligence:**
-  - Primary analysis via Google Gemini `gemini-3.8-flash` with graceful failover to `gemini-3.1-flash-lite`.
-  - Offline autonomous heuristic engine providing clinical operational threat categorization under zero-network conditions.
+- 🧠 **AI-Assisted Log Summaries:**
+  - Server-side Google Gemini `gemini-3.8-flash` with fallback to `gemini-3.1-flash-lite` when a valid server-side API key and provider access are available.
+  - Without a key, a local rule-based heuristic formatter summarizes supplied logs; it is not an autonomous threat-detection agent.
 
 ---
 
 ## 📡 Live Telemetry Architecture
 
-Ghost-Watch provides genuine real-time system metrics directly from the host operating system:
+When the Node/Express backend is running on a host, the telemetry API reads CPU counters, memory totals, uptime, platform details, and filesystem statistics from Node OS APIs. This is host-level sampling, not an eBPF sensor or kernel security monitor. The implementation uses synthetic fallback values when CPU deltas are zero/unavailable and fixed disk values when filesystem statistics cannot be read; those fallback values must be treated as simulated.
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -137,11 +132,11 @@ Ghost-Watch provides genuine real-time system metrics directly from the host ope
 
 ### 3. `GET /api/system/history`
 - **Protocol:** HTTP GET (`application/json`)
-- Returns the ring buffer containing the last 30-40 snapshots for immediate graph population on page load.
+- Returns a bounded in-memory ring buffer of recent snapshots for graph population on page load; it is not durable evidence storage.
 
 ### 4. `POST /api/gemini/process-logs`
 - **Protocol:** HTTP POST (`application/json`)
-- Analyzes security events and signal logs using Google Gemini 3.8 Flash, with automatic failover to Gemini 3.1 Flash-Lite and clinical tactical heuristics.
+- Analyzes security events and signal logs using the configured Gemini model IDs, with a rule-based local summary fallback when provider access is unavailable.
 
 ---
 
@@ -153,9 +148,9 @@ Ghost-Watch provides genuine real-time system metrics directly from the host ope
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/your-org/ghost-watch-c2.git
-cd ghost-watch-c2
-npm install
+git clone https://github.com/piyyy314/ghost-watch-C2-terminal.git
+cd ghost-watch-C2-terminal
+npm ci
 ```
 
 ### 2. Environment Configuration
@@ -163,11 +158,11 @@ Create your `.env` file from `.env.example`:
 ```bash
 cp .env.example .env
 ```
-*(Optional)* Add your Google Gemini API key if upstream AI intelligence features are desired:
+*(Optional)* Add your Google Gemini API key to the server environment if provider-backed log summarization is desired:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
-*Note: If no API key is provided, the embedded Autonomous Tactical Heuristic Engine will run locally.*
+*Note: If no API key is provided, a local rule-based log-summary fallback runs. This is not an autonomous detection engine and does not validate threat claims.*
 
 ### 3. Launch Development Server
 ```bash
@@ -175,7 +170,7 @@ npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 4. Build for Production
+### 4. Build the local application
 ```bash
 npm run build
 npm start
@@ -200,15 +195,15 @@ ghost-watch-c2/
 ├── src/
 │   ├── components/
 │   │   ├── SystemHealthWidget.tsx # Live CPU, RAM, Disk Recharts widget
-│   │   ├── Overview.tsx           # Mission overview & telemetry configurator
-│   │   ├── Cryptography.tsx       # Post-quantum algorithms (Kyber, Dilithium)
-│   │   ├── Defense.tsx            # Honeypot, canary, and tarpitting controls
-│   │   ├── SatCom.tsx             # Satellite orbit & Doppler frequency tracking
-│   │   ├── Geolocation.tsx        # Geo-fence target tracking & breach logic
-│   │   ├── Intelligence.tsx       # AI threat correlation & operations briefs
-│   │   ├── Sandbox.tsx            # Isolated memory payload execution
-│   │   ├── SecureComm.tsx         # PQC encrypted peer terminal
-│   │   ├── Tactical.tsx           # Tactical surveillance feeds
+│   │   ├── Overview.tsx           # Host telemetry configuration UI
+│   │   ├── Cryptography.tsx       # Display-only PQC concept panel
+│   │   ├── Defense.tsx            # Honeypot/canary/tarpit workflow UI
+│   │   ├── SatCom.tsx             # Simulated satellite/Doppler visualization
+│   │   ├── Geolocation.tsx        # Simulated geo-fence and breach display
+│   │   ├── Intelligence.tsx       # Simulated threat feed and log-summary UI
+│   │   ├── Sandbox.tsx            # Sandbox workflow visualization (not isolation)
+│   │   ├── SecureComm.tsx         # Secure-communication concept panel (not PQC encryption)
+│   │   ├── Tactical.tsx           # Simulated surveillance-feed visualization
 │   │   └── Logs.tsx               # Immutable C2 audit log stream
 │   ├── App.tsx                    # Shell layout, navigation, and sidebar telemetry
 │   ├── types.ts                   # TypeScript interfaces & system contracts
@@ -231,9 +226,9 @@ ghost-watch-c2/
 
 ## 🛡️ Security & Compliance
 
-- **Post-Quantum Standard Compliance:** Adheres to the latest NIST standards for post-quantum key agreement (FIPS 203) and digital signatures (FIPS 204).
-- **Zero Pill / Anti-Slop UI Standard:** Crafted with strict architectural principles, authentic monospace telemetry, military contrast ratios, and responsive viewport resilience.
-- **Air-Gapped Autonomous Capability:** Fully operational even when upstream cloud APIs are offline or disconnected.
+- **PQC standards references:** FIPS 203/204/205 are referenced as design targets only. This repository does not currently implement or validate ML-KEM, ML-DSA, SLH-DSA, constant-time cryptography, or FIPS compliance.
+- **UI scope:** operator-style panels are visualizations and workflow concepts, not proof of field deployment or operational control.
+- **Local heuristic fallback:** the log-summary endpoint can produce a rule-based summary without Gemini credentials; this does not establish a complete air-gapped security capability.
 
 ---
 

@@ -5,7 +5,7 @@
 [![CI](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
 [![Node.js 20.19+ / 22.12+](https://img.shields.io/badge/Node.js-20.19%2B%20%2F%2022.12%2B-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
-[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)\n[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)\n[![Simulation scope](https://img.shields.io/badge/SatCom%20%2F%20PQC-simulation%20only-lightgrey.svg?style=for-the-badge)](#important-implementation-boundaries)\n[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
 [![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![Simulation boundary](https://img.shields.io/badge/SatCom%20%2F%20PQC-simulated-lightgrey.svg?style=for-the-badge)](#important-implementation-boundaries)
@@ -136,7 +136,7 @@ When the Node/Express backend is running on a host, the telemetry API reads CPU 
 
 ### 4. `POST /api/gemini/process-logs`
 - **Protocol:** HTTP POST (`application/json`)
-- Analyzes security events and signal logs using Google Gemini 3.8 Flash, with automatic failover to Gemini 3.1 Flash-Lite and clinical tactical heuristics.
+- Analyzes security events and signal logs using the configured Gemini model IDs, with a rule-based local summary fallback when provider access is unavailable.
 
 ---
 
@@ -200,7 +200,7 @@ ghost-watch-c2/
 │   │   ├── Defense.tsx            # Honeypot, canary, and tarpitting controls
 │   │   ├── SatCom.tsx             # Simulated satellite/Doppler visualization
 │   │   ├── Geolocation.tsx        # Geo-fence target tracking & breach logic
-│   │   ├── Intelligence.tsx       # AI threat correlation & operations briefs
+│   │   ├── Intelligence.tsx       # Simulated threat feed and log-summary UI
 │   │   ├── Sandbox.tsx            # Isolated memory payload execution
 │   │   ├── SecureComm.tsx         # PQC encrypted peer terminal
 │   │   ├── Tactical.tsx           # Tactical surveillance feeds

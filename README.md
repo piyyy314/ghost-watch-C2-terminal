@@ -1,24 +1,17 @@
 <div align="center">
 
-# 🛰️ GHOST-WATCH C2 TERMINAL
-### *Apex Tier Real-Time Command & Control Operations Station*
+# 🛰️ GHOST-WATCH // SIGNAL OPERATIONS FABRIC
 
-[![CI Build](https://img.shields.io/badge/build-passing-brightgreen.svg?style=for-the-badge&logo=githubactions)](https://github.com/)
-[![Real-Time Telemetry](https://img.shields.io/badge/live_telemetry-SSE_1000ms-00ff41.svg?style=for-the-badge)](https://github.com/)
-[![React 19](https://img.shields.io/badge/react-19.0.0-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
-[![Recharts](https://img.shields.io/badge/recharts-3.10.1-22b5bf.svg?style=for-the-badge)](https://recharts.org/)
-[![Vite](https://img.shields.io/badge/vite-8.3.1-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/tailwindcss-4.1.14-38bdf8.svg?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/typescript-5.8.2-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
-[![PQC Standard](https://img.shields.io/badge/PQC-Kyber--1024%20%7C%20Dilithium--3-emerald.svg?style=for-the-badge)](https://csrc.nist.gov/projects/post-quantum-cryptography)
-[![AI Sub-System](https://img.shields.io/badge/AI_Engine-Gemini_3.8_Flash-8b5cf6.svg?style=for-the-badge&logo=google)](https://ai.google.dev/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=for-the-badge)](./LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](./CONTRIBUTING.md)
+**HOST TELEMETRY · DEFENSIVE ANALYTICS · AI-ASSISTED TRIAGE**
 
-<p align="center">
-  <b>Ghost-Watch C2 Terminal</b> is an elite, tactical Command & Control operations workstation featuring real-time kernel telemetry, sub-second Server-Sent Events (SSE) streaming, Recharts data visualization, Post-Quantum Cryptographic (PQC) hardening (NIST FIPS 203/204), and autonomous cognitive threat intelligence powered by Google Gemini 3.8 Flash.
-</p>
+[![CI](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/ghost-watch-C2-terminal/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
+[![Node.js 20 / 22](https://img.shields.io/badge/Node.js-20%20%7C%2022-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
+
+*A modular operator console for host telemetry, security-oriented event analysis, and AI-assisted log triage.*
+
+**Engineering status:** active development. Telemetry is deployment-scoped; simulated or demonstration subsystems must not be interpreted as production controls.
 
 </div>
 

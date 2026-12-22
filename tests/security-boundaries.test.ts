@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
 
@@ -14,15 +14,18 @@ test("Gemini API credentials stay in the Node server", () => {
 
   assert.match(server, /process\.env\.GEMINI_API_KEY/);
   assert.doesNotMatch(vite, /GEMINI_API_KEY|process\.env\.GEMINI_API_KEY/);
-  assert.doesNotMatch(deploy, /GEMINI_API_KEY/);
-  assert.doesNotMatch(deploy, /secrets\.APP_URL/);
+  assert.doesNotMatch(ci, /GEMINI_API_KEY/);
+  assert.doesNotMatch(release, /GEMINI_API_KEY/);
 });
 
-test("GitHub Pages publishes only the static client output", () => {
-  const deploy = read(".github/workflows/deploy.yml");
-  assert.match(deploy, /dist\/client/);
-  assert.doesNotMatch(deploy, /dist\/server\.cjs/);
-  assert.doesNotMatch(deploy, /staging|canary-dr/);
+test("the full-stack service does not configure GitHub Pages deployment", () => {
+  const ci = read(".github/workflows/ci.yml");
+  const release = read(".github/workflows/release.yml");
+
+  assert.equal(existsSync(resolve(root, ".github/workflows/deploy.yml")), false);
+  assert.equal(existsSync(resolve(root, ".github/workflows/github-pages.yml")), false);
+  assert.doesNotMatch(ci, /pages: write|deploy-pages|upload-pages-artifact/);
+  assert.doesNotMatch(release, /pages: write|deploy-pages|upload-pages-artifact/);
 });
 
 test("README states the live telemetry and PQC simulation boundary", () => {

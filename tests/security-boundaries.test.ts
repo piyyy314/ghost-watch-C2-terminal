@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import test from "node:test";
+
+const root = process.cwd();
+const read = (path: string) => readFileSync(resolve(root, path), "utf8");
+
+test("Gemini API credentials stay in the Node server", () => {
+  const server = read("server.ts");
+  const vite = read("vite.config.ts");
+  const ci = read(".github/workflows/ci.yml");
+  const release = read(".github/workflows/release.yml");
+
+  assert.match(server, /process\.env\.GEMINI_API_KEY/);
+  assert.doesNotMatch(vite, /GEMINI_API_KEY|process\.env\.GEMINI_API_KEY/);
+  assert.doesNotMatch(ci, /GEMINI_API_KEY/);
+  assert.doesNotMatch(release, /GEMINI_API_KEY/);
+});
+
+test("the full-stack service does not configure GitHub Pages deployment", () => {
+  const ci = read(".github/workflows/ci.yml");
+  const release = read(".github/workflows/release.yml");
+
+  assert.equal(existsSync(resolve(root, ".github/workflows/deploy.yml")), false);
+  assert.equal(existsSync(resolve(root, ".github/workflows/github-pages.yml")), false);
+  assert.doesNotMatch(ci, /pages: write|deploy-pages|upload-pages-artifact/);
+  assert.doesNotMatch(release, /pages: write|deploy-pages|upload-pages-artifact/);
+});
+
+test("README states the live telemetry and PQC simulation boundary", () => {
+  const readme = read("README.md");
+  assert.match(readme, /CPU and disk fallback values are synthetic/i);
+  assert.match(readme, /does not currently implement or validate ML-KEM/i);
+  assert.match(readme, /No GitHub Pages workflow is configured/i);
+});

@@ -235,3 +235,8 @@ ghost-watch-c2/
 ## 📜 License
 
 Distributed under the **Apache License 2.0**. See [`LICENSE`](./LICENSE) for full details.
+
+
+### Gemini log-analysis endpoint boundary
+
+The server-side Gemini endpoint is limited in memory to 10 requests per minute per observed remote address and 60 requests per minute globally. Behind a shared reverse proxy, callers may share the observed address and global budget; forwarded client-IP headers are not trusted. Request bodies and log counts are bounded, common credential formats are redacted before prompt construction, and log contents are treated as untrusted data. AI and local fallback summaries are unverified and do not confirm compromise, live sensor coverage, PQC operation, or compliance; no countermeasure is executed by this endpoint.

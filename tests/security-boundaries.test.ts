@@ -17,8 +17,14 @@ test("Gemini API credentials stay in the Node server", () => {
   const ci = read(".github/workflows/ci.yml");
   const release = read(".github/workflows/release.yml");
 
+  const frontendSource = listFiles(resolve(root, "src"))
+    .filter((path) => /\.(?:ts|tsx|js|jsx)$/.test(path))
+    .map((path) => readFileSync(path, "utf8"))
+    .join("\n");
+
   assert.match(server, /process\.env\.GEMINI_API_KEY/);
   assert.doesNotMatch(vite, /GEMINI_API_KEY|process\.env\.GEMINI_API_KEY/);
+  assert.doesNotMatch(frontendSource, /GEMINI_API_KEY|process\.env\.GEMINI_API_KEY/);
   assert.doesNotMatch(ci, /GEMINI_API_KEY/);
   assert.doesNotMatch(release, /GEMINI_API_KEY/);
 });

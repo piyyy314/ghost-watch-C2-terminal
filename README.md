@@ -12,7 +12,7 @@
 
 *A Node/React lab console with server-side host metrics, simulated satellite and threat feeds, and optional Gemini-assisted log summaries.*
 
-**Deployment boundary:** the frontend is static, but host telemetry and Gemini analysis require the separate Node/Express backend. GitHub Pages cannot host that backend. This is not an operational command-and-control platform, a certified PQC implementation, or a live satellite-control system.
+**Deployment boundary:** the frontend is static, but host telemetry and Gemini analysis require the separate Node/Express backend. GitHub Pages cannot host that backend, and no GitHub Pages workflow is configured. This is not an operational command-and-control platform, a certified PQC implementation, or a live satellite-control system.
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## 📡 Live Telemetry Architecture
 
-When the Node/Express backend is running on a host, the telemetry API reads CPU counters, memory totals, uptime, platform details, and filesystem statistics from Node OS APIs. This is host-level sampling, not an eBPF sensor or kernel security monitor. The implementation uses synthetic fallback values when CPU deltas are zero/unavailable and fixed disk values when filesystem statistics cannot be read; those fallback values must be treated as simulated.
+When the Node/Express backend is running on a host, the telemetry API reads CPU counters, memory totals, uptime, platform details, and filesystem statistics from Node OS APIs. This is host-level sampling, not an eBPF sensor or kernel security monitor. CPU and disk fallback values are synthetic when CPU deltas are zero/unavailable or filesystem statistics cannot be read; treat those fallback values as simulated.
 
 ```
 ┌────────────────────────────────────────────────────────┐

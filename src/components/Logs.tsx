@@ -41,6 +41,8 @@ export default function Logs({ logs }: LogsProps) {
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<string | null>(null);
   const [analysisType, setAnalysisType] = useState<'summary' | 'critical_events' | null>(null);
+  const [analysisProvenance, setAnalysisProvenance] = useState<string | null>(null);
+  const [analysisStatus, setAnalysisStatus] = useState<string | null>(null);
   const [loadingStep, setLoadingStep] = useState(0);
 
   const loadingSequence = [
@@ -89,25 +91,29 @@ export default function Logs({ logs }: LogsProps) {
     setAnalyzing(true);
     setAnalysisType(type);
     setAnalysisResult(null);
+    setAnalysisProvenance(null);
+    setAnalysisStatus(null);
 
     try {
       const response = await fetch('/api/gemini/process-logs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          logs: localLogs,
-          analysisType: type
-        })
+        body: JSON.stringify({ logs: localLogs, analysisType: type })
       });
-
-      const data = await response.json();
-      if (response.ok) {
-        setAnalysisResult(data.result);
-      } else {
-        setAnalysisResult(`### OPERATION ERROR\n\n**Uplink failed:** \n${data.error || "Remote intelligence server returned an unexpected failure."}`);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setAnalysisProvenance("REQUEST_ERROR");
+        setAnalysisStatus("NOT_ASSESSED");
+        setAnalysisResult("### OPERATION ERROR\n\n**Request failed:**\n" + (data.error || "Analysis server returned an unexpected failure."));
+        return;
       }
-    } catch (error: any) {
-      setAnalysisResult(`### SYSTEM EXCEPTION\n\nUnable to dispatch query packet. Exception details: \n\`\`\`\n${error.message || error}\n\`\`\``);
+      setAnalysisResult(typeof data.result === "string" ? data.result : "No analysis text was returned.");
+      setAnalysisProvenance(typeof data.provenance === "string" ? data.provenance : "UNVERIFIED_SOURCE");
+      setAnalysisStatus(typeof data.assessmentStatus === "string" ? data.assessmentStatus : "UNVERIFIED");
+    } catch (error: unknown) {
+      setAnalysisProvenance("LOCAL_REQUEST_ERROR");
+      setAnalysisStatus("NOT_ASSESSED");
+      setAnalysisResult("### SYSTEM EXCEPTION\n\nUnable to complete the analysis request. " + (error instanceof Error ? error.message : "Unknown request error."));
     } finally {
       setAnalyzing(false);
     }
@@ -285,14 +291,16 @@ export default function Logs({ logs }: LogsProps) {
                   animate={{ opacity: 1 }}
                   className="space-y-4 text-xs font-mono leading-relaxed text-zinc-300"
                 >
-                  <div className="border border-ghost-green/20 bg-ghost-green/5 p-3 flex justify-between items-center mb-1">
-                    <span className="text-[9px] font-bold uppercase text-ghost-green tracking-widest">
-                      REPORT: {analysisType?.toUpperCase()}_REPORT
+                  <div className="border border-amber-500/30 bg-amber-950/20 p-3 flex justify-between items-center mb-1">
+                    <span className="text-[9px] font-bold uppercase text-amber-300 tracking-widest">
+                      REPORT: {analysisType?.toUpperCase()}_REPORT · {analysisStatus || "UNVERIFIED"} · {analysisProvenance || "SOURCE UNKNOWN"}
                     </span>
                     <button 
                       onClick={() => {
                         setAnalysisResult(null);
                         setAnalysisType(null);
+                        setAnalysisProvenance(null);
+                        setAnalysisStatus(null);
                       }}
                       className="text-[8px] border border-zinc-700 px-1.5 py-0.5 hover:border-ghost-green hover:text-white uppercase font-mono cursor-pointer"
                     >
@@ -309,7 +317,7 @@ export default function Logs({ logs }: LogsProps) {
                   <div className="text-center">
                     <p className="font-mono text-[10px] uppercase font-bold tracking-wider mb-1 text-zinc-600">GHOST-WATCH AI Processor Idle</p>
                     <p className="text-[9px] uppercase leading-tight font-light max-w-[240px] text-zinc-500 select-none">
-                      Select one of the analytical operations above to correlate system logs via our secure server-side Gemini gateway.
+                      Select an analysis operation. Results are marked UNVERIFIED and may use a local fallback; no live security or PQC status is inferred.
                     </p>
                   </div>
                 </div>

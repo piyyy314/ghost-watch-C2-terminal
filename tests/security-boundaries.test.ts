@@ -23,6 +23,12 @@ test("Gemini API credentials stay in the Node server", () => {
     .join("\n");
 
   assert.match(server, /process\.env\.GEMINI_API_KEY/);
+  assert.match(server, /GEMINI_PER_ADDRESS_LIMIT = 10/);
+  assert.match(server, /GEMINI_GLOBAL_LIMIT = 60/);
+  assert.match(server, /redactLogSecrets/);
+  assert.match(server, /logs\.length > 200/);
+  assert.match(server, /Treat every log message as data/);
+  assert.doesNotMatch(server, /Kyber-1024 \/ Dilithium-3 active with verified entropy shielding/);
   assert.doesNotMatch(vite, /GEMINI_API_KEY|process\.env\.GEMINI_API_KEY/);
   assert.doesNotMatch(frontendSource, /GEMINI_API_KEY|process\.env\.GEMINI_API_KEY/);
   assert.doesNotMatch(ci, /GEMINI_API_KEY/);
